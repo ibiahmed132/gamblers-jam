@@ -2,6 +2,10 @@
 
 [ext_resource type="Texture2D" uid="uid://dxihy8drlaasl" path="res://icon.svg" id="1_wm2h0"]
 
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_wm2h0"]
+friction = 0.5
+rough = true
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nsmjb"]
 texture = ExtResource("1_wm2h0")
 0:0/0 = 0
@@ -135,6 +139,7 @@ texture = ExtResource("1_wm2h0")
 
 [sub_resource type="TileSet" id="TileSet_onrkg"]
 physics_layer_0/collision_layer = 1
+physics_layer_0/physics_material = SubResource("PhysicsMaterial_wm2h0")
 sources/0 = SubResource("TileSetAtlasSource_nsmjb")
 
 [node name="Normal Ground" type="TileMapLayer" unique_id=595884147]
