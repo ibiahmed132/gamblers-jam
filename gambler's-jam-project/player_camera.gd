@@ -18,8 +18,7 @@ func _process(delta: float) -> void:
 	if $"../Player".linear_velocity.x != 0:
 		position.x = $"../Player".position.x - diffx;
 	else:
-		while $"../Player".position.x - position.x != 0:
-			position.x = $"../Player".position.x + diffx;
+		position.x = $"../Player".position.x + diffx/smoothing;
 	
 	var diffy = $"../Player".position.y - position.y;
 	if diffy >= maxdiff:
@@ -29,5 +28,4 @@ func _process(delta: float) -> void:
 	if $"../Player".linear_velocity.y != 0:
 		position.y = $"../Player".position.y - diffy;
 	else:
-		while $"../Player".position.y - position.y != 0:
-			position.y = $"../Player".position.y + diffy;
+		position.y = $"../Player".position.y + diffy/smoothing;
