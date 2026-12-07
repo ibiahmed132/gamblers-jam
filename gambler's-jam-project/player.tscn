@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dxihy8drlaasl" path="res://icon.svg" id="1_4flbx"]
 [ext_resource type="Script" uid="uid://cerys4pqtscrr" path="res://player_rigid_body.gd" id="1_onrkg"]
+[ext_resource type="Script" uid="uid://b62f4slwio2t2" path="res://crank_timer.gd" id="3_i3pqv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_onrkg"]
 size = Vector2(26, 54)
@@ -43,3 +44,11 @@ sprite_frames = SubResource("SpriteFrames_g4v7s")
 [node name="CrankClickAreaShape" type="CollisionShape2D" parent="PlayerCrank/CrankClickArea" unique_id=1293796275]
 position = Vector2(-21, -5)
 shape = SubResource("CapsuleShape2D_yf5fn")
+
+[node name="CrankTimer" type="Timer" parent="PlayerCrank" unique_id=1709653448]
+wait_time = 3.0
+script = ExtResource("3_i3pqv")
+
+[connection signal="mouse_entered" from="PlayerCrank/CrankClickArea" to="." method="_on_crank_click_area_mouse_entered"]
+[connection signal="mouse_exited" from="PlayerCrank/CrankClickArea" to="." method="_on_crank_click_area_mouse_exited"]
+[connection signal="timeout" from="PlayerCrank/CrankTimer" to="." method="_on_crank_timer_timeout"]
