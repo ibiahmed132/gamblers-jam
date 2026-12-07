@@ -7,5 +7,5 @@
 
 [node name="Player" parent="." unique_id=1027492433 instance=ExtResource("1_ig7tw")]
 
-[node name="PlayerCamera" type="Camera2D" parent="." unique_id=512860540]
+[node name="PlayerCamera" type="Camera2D" parent="." unique_id=907703809]
 script = ExtResource("2_0xm2m")

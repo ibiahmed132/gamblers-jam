@@ -5,7 +5,21 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(20, 54)
 
-[node name="Player" type="RigidBody2D" unique_id=325831274]
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_4flbx")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yf5fn"]
+radius = 9.0
+
+[node name="Player" type="RigidBody2D" unique_id=1566404377]
 
 [node name="PlayerSprite" type="Sprite2D" parent="." unique_id=127588195]
 scale = Vector2(0.21875, 0.421875)
@@ -13,3 +27,16 @@ texture = ExtResource("1_4flbx")
 
 [node name="PlayerHitbox" type="CollisionShape2D" parent="." unique_id=1596370067]
 shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="PlayerCrank" type="Node2D" parent="." unique_id=818983427]
+
+[node name="CrankSprites" type="AnimatedSprite2D" parent="PlayerCrank" unique_id=1560214428]
+position = Vector2(-21, -5)
+scale = Vector2(0.117187515, 0.19531249)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+
+[node name="CrankClickArea" type="Area2D" parent="PlayerCrank" unique_id=917507334]
+
+[node name="CrankClickAreaShape" type="CollisionShape2D" parent="PlayerCrank/CrankClickArea" unique_id=1293796275]
+position = Vector2(-21, -5)
+shape = SubResource("CapsuleShape2D_yf5fn")
