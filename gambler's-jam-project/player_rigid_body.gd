@@ -1,27 +1,46 @@
 extends RigidBody2D
 
+var base_speed = 100
 var is_mouse_here = false
 var its_clicking_time = true
 var clicks = 0
 var begin = true
+var motion = false
+var points_this_run
+
+signal countdown
+signal send_points(points)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Engine.max_fps = 60;
 	position = Vector2(0, 50);
+	points_this_run = 0;
+	its_clicking_time = false;
+	begin = false;
+	countdown.emit();
+	await get_tree().create_timer(5).timeout;
 	$PlayerCrank/CrankTimer.start();
 	its_clicking_time = true;
+	begin = true;
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
+	print(position.x);
 	if its_clicking_time:
 		if is_mouse_here and Input.is_action_just_pressed("left_click"):
 			clicks += 1;
 	
 	if !its_clicking_time and begin:
-		linear_velocity.x = clicks * 100;
+		linear_velocity.x = clicks * base_speed;
 		begin = false;
+	
+	if linear_velocity.x == 0 and !begin and motion:
+		points_this_run = position.x;
+		print("Points: ", points_this_run);
+		send_points.emit();
+		motion = false;
 
 
 func _on_crank_click_area_mouse_entered() -> void:

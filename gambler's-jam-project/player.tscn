@@ -2,7 +2,11 @@
 
 [ext_resource type="Texture2D" uid="uid://dxihy8drlaasl" path="res://icon.svg" id="1_4flbx"]
 [ext_resource type="Script" uid="uid://cerys4pqtscrr" path="res://player_rigid_body.gd" id="1_onrkg"]
+[ext_resource type="Texture2D" uid="uid://db2fo242exydj" path="res://Screenshot (6).png" id="2_hqtel"]
 [ext_resource type="Script" uid="uid://b62f4slwio2t2" path="res://crank_timer.gd" id="3_i3pqv"]
+[ext_resource type="Texture2D" uid="uid://c6b1l58hbd1oy" path="res://Screenshot (429).png" id="5_sweqy"]
+[ext_resource type="Texture2D" uid="uid://usruhkyvsss8" path="res://Screenshot (590).png" id="6_1jxqw"]
+[ext_resource type="Script" uid="uid://djsa77khs65yw" path="res://count_down.gd" id="6_2hs0m"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_wm2h0"]
 friction = 0.0
@@ -24,14 +28,32 @@ animations = [{
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yf5fn"]
 radius = 9.0
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_yf5fn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_sweqy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_hqtel")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_1jxqw")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 0.2
+}]
+
 [node name="Player" type="RigidBody2D" unique_id=1566404377]
 physics_material_override = SubResource("PhysicsMaterial_wm2h0")
 lock_rotation = true
 script = ExtResource("1_onrkg")
 
 [node name="PlayerSprite" type="Sprite2D" parent="." unique_id=127588195]
-scale = Vector2(0.21875, 0.421875)
-texture = ExtResource("1_4flbx")
+position = Vector2(-3.5762787e-06, -1.7881393e-07)
+scale = Vector2(0.013541672, 0.050000004)
+texture = ExtResource("2_hqtel")
 
 [node name="PlayerHitbox" type="CollisionShape2D" parent="." unique_id=1596370067]
 shape = SubResource("RectangleShape2D_onrkg")
@@ -53,6 +75,16 @@ shape = SubResource("CapsuleShape2D_yf5fn")
 wait_time = 3.0
 script = ExtResource("3_i3pqv")
 
+[node name="CountDown" type="AnimatedSprite2D" parent="." unique_id=1312579667]
+position = Vector2(53.50001, -43.25)
+scale = Vector2(0.031770818, 0.02916667)
+sprite_frames = SubResource("SpriteFrames_yf5fn")
+frame = 1
+frame_progress = 1.0
+script = ExtResource("6_2hs0m")
+
+[connection signal="countdown" from="." to="CountDown" method="_on_player_countdown"]
+[connection signal="send_points" from="." to="PlayerSprite" method="_on_player_send_points"]
 [connection signal="mouse_entered" from="PlayerCrank/CrankClickArea" to="." method="_on_crank_click_area_mouse_entered"]
 [connection signal="mouse_exited" from="PlayerCrank/CrankClickArea" to="." method="_on_crank_click_area_mouse_exited"]
 [connection signal="timeout" from="PlayerCrank/CrankTimer" to="." method="_on_crank_timer_timeout"]
