@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dxihy8drlaasl" path="res://icon.svg" id="1_wm2h0"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_wm2h0"]
-friction = 0.2
+friction = 0.15
 rough = true
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nsmjb"]
