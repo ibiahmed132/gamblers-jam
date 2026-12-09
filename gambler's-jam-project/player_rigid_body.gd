@@ -33,14 +33,17 @@ func _physics_process(delta: float) -> void:
 			clicks += 1;
 	
 	if !its_clicking_time and begin:
-		linear_velocity.x = clicks * base_speed;
+		apply_central_impulse(Vector2(clicks * base_speed, 0));
 		begin = false;
 	
-	if linear_velocity.x == 0 and !begin and motion:
-		points_this_run = position.x;
-		print("Points: ", points_this_run);
-		send_points.emit();
-		motion = false;
+	if abs(linear_velocity.x) > 0:
+		motion = true;
+	else:
+		if !begin and motion:
+			points_this_run = position.x;
+			print("Points: ", points_this_run);
+			send_points.emit(points_this_run);
+			motion = false;
 
 
 func _on_crank_click_area_mouse_entered() -> void:
