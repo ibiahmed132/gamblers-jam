@@ -5,7 +5,7 @@ extends AnimatedSprite2D
 func _ready() -> void:
 	Engine.max_fps = 60;
 	set_frame(0);
-	show();
+	hide();
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -18,3 +18,7 @@ func _on_player_countdown() -> void:
 		set_frame_and_progress(i, 0);
 		await get_tree().create_timer(1.66666666667).timeout;
 	hide();
+
+
+func _on_start_button_begin_run() -> void:
+	show();

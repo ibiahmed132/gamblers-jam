@@ -2,6 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://dnaw47y3uywoo" path="res://level1.tscn" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://bahoeoyscrt26" path="res://levels.gd" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://c0xksx63b2n8q" path="res://start_button.gd" id="3_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://fbiugny3ssfp" path="res://Screenshot (850).png" id="3_h2yge"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1bvp3"]
+size = Vector2(201, 116)
 
 [node name="Main" type="Node2D" unique_id=336634432]
 
@@ -9,3 +14,25 @@
 
 [node name="Point Counter" type="Node2D" parent="." unique_id=1204174059]
 script = ExtResource("2_0xm2m")
+
+[node name="StartButton" type="Area2D" parent="." unique_id=1429391079]
+script = ExtResource("3_1bvp3")
+
+[node name="ButtonSprite" type="Sprite2D" parent="StartButton" unique_id=1318373310]
+position = Vector2(465.99997, -251)
+scale = Vector2(0.0984375, 0.10092592)
+texture = ExtResource("3_h2yge")
+
+[node name="ButtonShape" type="CollisionShape2D" parent="StartButton" unique_id=1454682352]
+position = Vector2(465.5, -252)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[connection signal="send_points" from="Level1/Player" to="Point Counter" method="_on_player_send_points"]
+[connection signal="send_points" from="Level1/Player" to="StartButton" method="_on_player_send_points"]
+[connection signal="begin_run" from="StartButton" to="Level1/Player" method="_on_begin_run"]
+[connection signal="begin_run" from="StartButton" to="Level1/Player/CountDown" method="_on_start_button_begin_run"]
+[connection signal="mouse_entered" from="StartButton" to="StartButton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="StartButton" to="StartButton" method="_on_mouse_exited"]
+
+[editable path="Level1"]
+[editable path="Level1/Player"]

@@ -84,7 +84,6 @@ frame_progress = 1.0
 script = ExtResource("6_2hs0m")
 
 [connection signal="countdown" from="." to="CountDown" method="_on_player_countdown"]
-[connection signal="send_points" from="." to="PlayerSprite" method="_on_player_send_points"]
 [connection signal="mouse_entered" from="PlayerCrank/CrankClickArea" to="." method="_on_crank_click_area_mouse_entered"]
 [connection signal="mouse_exited" from="PlayerCrank/CrankClickArea" to="." method="_on_crank_click_area_mouse_exited"]
 [connection signal="timeout" from="PlayerCrank/CrankTimer" to="." method="_on_crank_timer_timeout"]
