@@ -20,3 +20,4 @@ func _process(delta: float) -> void:
 
 func _on_player_send_points(points: Variant) -> void:
 	total_points += points;
+	print(total_points);

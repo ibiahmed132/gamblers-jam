@@ -62,3 +62,7 @@ func _on_crank_click_area_mouse_exited() -> void:
 
 func _on_crank_timer_timeout() -> void:
 	its_clicking_time = false;
+
+
+func _on_upgrade_mass_button_mass_upgraded() -> void:
+	pass # Replace with function body.
