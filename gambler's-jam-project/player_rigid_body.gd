@@ -13,6 +13,7 @@ signal send_points(points)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	mass = $"../../Point Counter".player_mass;
 	Engine.max_fps = 60;
 	position = Vector2(0, 50);
 	points_this_run = 0;
@@ -39,14 +40,17 @@ func _physics_process(delta: float) -> void:
 			clicks += 1;
 	
 	if !its_clicking_time and begin:
-		apply_central_impulse(Vector2(clicks * base_speed, 0));
-		begin = false;
+		if clicks != 0:
+			apply_central_impulse(Vector2(clicks * base_speed, 0));
+			begin = false;
+		else:
+			send_points.emit(0);
 	
-	if abs(linear_velocity.x) > 0.5:
+	if abs(linear_velocity.x) > 0.1:
 		motion = true;
 	else:
 		if !begin and motion:
-			points_this_run = round(position.x);
+			points_this_run = int(round(position.x))/10;
 			print("Points: ", points_this_run);
 			send_points.emit(points_this_run);
 			motion = false;
@@ -62,7 +66,3 @@ func _on_crank_click_area_mouse_exited() -> void:
 
 func _on_crank_timer_timeout() -> void:
 	its_clicking_time = false;
-
-
-func _on_upgrade_mass_button_mass_upgraded() -> void:
-	pass # Replace with function body.

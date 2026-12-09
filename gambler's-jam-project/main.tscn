@@ -46,11 +46,13 @@ shape = SubResource("RectangleShape2D_7mycd")
 
 [connection signal="send_points" from="Level1/Player" to="Point Counter" method="_on_player_send_points"]
 [connection signal="send_points" from="Level1/Player" to="StartButton" method="_on_player_send_points"]
+[connection signal="send_points" from="Level1/Player" to="UpgradeMassButton" method="_on_player_send_points"]
 [connection signal="begin_run" from="StartButton" to="Level1/Player" method="_on_begin_run"]
 [connection signal="begin_run" from="StartButton" to="Level1/Player/CountDown" method="_on_start_button_begin_run"]
+[connection signal="begin_run" from="StartButton" to="UpgradeMassButton" method="_on_start_button_begin_run"]
 [connection signal="mouse_entered" from="StartButton" to="StartButton" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="StartButton" to="StartButton" method="_on_mouse_exited"]
-[connection signal="mass_upgraded" from="UpgradeMassButton" to="Level1/Player" method="_on_upgrade_mass_button_mass_upgraded"]
+[connection signal="mass_upgraded" from="UpgradeMassButton" to="Point Counter" method="_on_upgrade_mass_button_mass_upgraded"]
 [connection signal="mouse_entered" from="UpgradeMassButton" to="UpgradeMassButton" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="UpgradeMassButton" to="UpgradeMassButton" method="_on_mouse_exited"]
 
