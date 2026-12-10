@@ -13,7 +13,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	cost = ($"../Point Counter".time_upgrade_level + 1) * 75;
+	cost = ($"../Point Counter".time_upgrade_level + 1) * 50;
 	if visible and clickable:
 		if Input.is_action_just_pressed("left_click"):
 			if $"../Point Counter".total_points >= cost:
