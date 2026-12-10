@@ -13,11 +13,11 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	cost = ($"../Point Counter".upgrade_level + 1) * 100;
+	cost = ($"../Point Counter".mass_upgrade_level + 1) * 100;
 	if visible and clickable:
 		if Input.is_action_just_pressed("left_click"):
 			if $"../Point Counter".total_points >= cost:
-				if ($"../Point Counter".upgrade_level + 1) <= 5:
+				if ($"../Point Counter".mass_upgrade_level + 1) <= 5:
 					$"../Point Counter".total_points -= cost;
 					mass_upgraded.emit();
 				else:

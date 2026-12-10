@@ -4,6 +4,7 @@ var base_speed = 100
 var is_mouse_here = false
 var its_clicking_time = true
 var clicks = 0
+var power
 var begin = true
 var motion = false
 var points_this_run
@@ -42,7 +43,8 @@ func _physics_process(delta: float) -> void:
 	if !its_clicking_time and begin:
 		if clicks != 0:
 			mass = $"../../Point Counter".player_mass;
-			apply_central_impulse(Vector2(clicks * base_speed, 0));
+			power = $"../../Point Counter".player_power;
+			apply_central_impulse(Vector2(power * clicks * base_speed, 0));
 		else:
 			send_points.emit(0);
 		begin = false;

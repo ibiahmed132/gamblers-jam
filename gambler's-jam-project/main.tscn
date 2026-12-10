@@ -6,12 +6,22 @@
 [ext_resource type="Texture2D" uid="uid://fbiugny3ssfp" path="res://Screenshot (850).png" id="3_h2yge"]
 [ext_resource type="Script" uid="uid://cr5xwkxyroohk" path="res://upgrade_mass_button.gd" id="5_7mycd"]
 [ext_resource type="Texture2D" uid="uid://w6q0pl3k3t7q" path="res://Screenshot (1716).png" id="5_lquwl"]
+[ext_resource type="Script" uid="uid://c4ckftdv8r2hh" path="res://upgrade_power_button.gd" id="7_5vw27"]
+[ext_resource type="Texture2D" uid="uid://da3ojwv11n4ie" path="res://Screenshot (1667).png" id="7_272bh"]
+[ext_resource type="Script" uid="uid://coi8qfcrywute" path="res://upgrade_time_button.gd" id="9_4c57u"]
+[ext_resource type="Texture2D" uid="uid://12wymcbvi3n1" path="res://Screenshot (1791).png" id="9_kek77"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1bvp3"]
 size = Vector2(201, 116)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7mycd"]
 size = Vector2(168, 81)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5vw27"]
+size = Vector2(179, 86)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kek77"]
+size = Vector2(178, 87)
 
 [node name="Main" type="Node2D" unique_id=336634432]
 
@@ -44,17 +54,51 @@ texture = ExtResource("5_lquwl")
 position = Vector2(-474, 266.5)
 shape = SubResource("RectangleShape2D_7mycd")
 
+[node name="UpgradePowerButton" type="Area2D" parent="." unique_id=678469888]
+script = ExtResource("7_5vw27")
+
+[node name="UpgradePowerButtonSprite" type="Sprite2D" parent="UpgradePowerButton" unique_id=129296555]
+position = Vector2(-8.999985, 268.00003)
+scale = Vector2(0.09114582, 0.076851875)
+texture = ExtResource("7_272bh")
+
+[node name="UpgradePowerButtonShape" type="CollisionShape2D" parent="UpgradePowerButton" unique_id=1144091718]
+position = Vector2(-8.5, 267)
+shape = SubResource("RectangleShape2D_5vw27")
+
+[node name="UpgradeTimeButton" type="Area2D" parent="." unique_id=1954177043]
+script = ExtResource("9_4c57u")
+
+[node name="UpgradeTimeButtonSprite" type="Sprite2D" parent="UpgradeTimeButton" unique_id=1053313009]
+position = Vector2(480, 269.5)
+scale = Vector2(0.089583315, 0.07685185)
+texture = ExtResource("9_kek77")
+
+[node name="UpgradeTimeButtonShape" type="CollisionShape2D" parent="UpgradeTimeButton" unique_id=182706738]
+position = Vector2(480, 269.5)
+shape = SubResource("RectangleShape2D_kek77")
+
 [connection signal="send_points" from="Level1/Player" to="Point Counter" method="_on_player_send_points"]
 [connection signal="send_points" from="Level1/Player" to="StartButton" method="_on_player_send_points"]
 [connection signal="send_points" from="Level1/Player" to="UpgradeMassButton" method="_on_player_send_points"]
+[connection signal="send_points" from="Level1/Player" to="UpgradePowerButton" method="_on_player_send_points"]
+[connection signal="send_points" from="Level1/Player" to="UpgradeTimeButton" method="_on_player_send_points"]
 [connection signal="begin_run" from="StartButton" to="Level1/Player" method="_on_begin_run"]
 [connection signal="begin_run" from="StartButton" to="Level1/Player/CountDown" method="_on_start_button_begin_run"]
 [connection signal="begin_run" from="StartButton" to="UpgradeMassButton" method="_on_start_button_begin_run"]
+[connection signal="begin_run" from="StartButton" to="UpgradePowerButton" method="_on_start_button_begin_run"]
+[connection signal="begin_run" from="StartButton" to="UpgradeTimeButton" method="_on_start_button_begin_run"]
 [connection signal="mouse_entered" from="StartButton" to="StartButton" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="StartButton" to="StartButton" method="_on_mouse_exited"]
 [connection signal="mass_upgraded" from="UpgradeMassButton" to="Point Counter" method="_on_upgrade_mass_button_mass_upgraded"]
 [connection signal="mouse_entered" from="UpgradeMassButton" to="UpgradeMassButton" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="UpgradeMassButton" to="UpgradeMassButton" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="UpgradePowerButton" to="UpgradePowerButton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="UpgradePowerButton" to="UpgradePowerButton" method="_on_mouse_exited"]
+[connection signal="power_upgraded" from="UpgradePowerButton" to="Point Counter" method="_on_upgrade_power_button_power_upgraded"]
+[connection signal="mouse_entered" from="UpgradeTimeButton" to="UpgradeTimeButton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="UpgradeTimeButton" to="UpgradeTimeButton" method="_on_mouse_exited"]
+[connection signal="time_upgraded" from="UpgradeTimeButton" to="Point Counter" method="_on_upgrade_time_button_time_upgraded"]
 
 [editable path="Level1"]
 [editable path="Level1/Player"]
