@@ -27,5 +27,5 @@ func _on_player_send_points(points: Variant) -> void:
 
 func _on_upgrade_mass_button_mass_upgraded() -> void:
 	if upgrade_level <= 4:
-		player_mass = 0.8 * player_mass;
+		player_mass = 0.75 * player_mass;
 		upgrade_level += 1;
