@@ -8,6 +8,7 @@ var power
 var begin = true
 var motion = false
 var points_this_run
+var countdown_timer = 3
 
 signal countdown
 signal send_points(points)
@@ -28,7 +29,7 @@ func _on_begin_run() -> void:
 	its_clicking_time = false;
 	begin = false;
 	countdown.emit();
-	await get_tree().create_timer(5).timeout;
+	await get_tree().create_timer(countdown_timer).timeout;
 	$PlayerCrank/CrankTimer.start();
 	its_clicking_time = true;
 	begin = true;

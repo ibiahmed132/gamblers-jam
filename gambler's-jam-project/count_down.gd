@@ -14,9 +14,10 @@ func _process(delta: float) -> void:
 
 
 func _on_player_countdown() -> void:
+	
 	for i in range(0, 3):
 		set_frame_and_progress(i, 0);
-		await get_tree().create_timer(1.66666666667).timeout;
+		await get_tree().create_timer($"..".countdown_timer/3.0).timeout;
 	hide();
 
 

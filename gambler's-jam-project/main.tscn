@@ -8,8 +8,11 @@
 [ext_resource type="Texture2D" uid="uid://w6q0pl3k3t7q" path="res://Screenshot (1716).png" id="5_lquwl"]
 [ext_resource type="Script" uid="uid://c4ckftdv8r2hh" path="res://upgrade_power_button.gd" id="7_5vw27"]
 [ext_resource type="Texture2D" uid="uid://da3ojwv11n4ie" path="res://Screenshot (1667).png" id="7_272bh"]
+[ext_resource type="Script" uid="uid://dgfrhg06r4rgs" path="res://mass_button_text.gd" id="7_efxa6"]
 [ext_resource type="Script" uid="uid://coi8qfcrywute" path="res://upgrade_time_button.gd" id="9_4c57u"]
 [ext_resource type="Texture2D" uid="uid://12wymcbvi3n1" path="res://Screenshot (1791).png" id="9_kek77"]
+[ext_resource type="Script" uid="uid://dvxq485kfttfc" path="res://power_button_text.gd" id="10_dg77c"]
+[ext_resource type="Script" uid="uid://coknyurica4c8" path="res://time_button_text.gd" id="13_ycdy4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1bvp3"]
 size = Vector2(201, 116)
@@ -26,6 +29,12 @@ size = Vector2(178, 87)
 [node name="Main" type="Node2D" unique_id=336634432]
 
 [node name="Level1" parent="." unique_id=814652891 instance=ExtResource("1_ig7tw")]
+
+[node name="Player" parent="Level1" index="0" unique_id=1027492433]
+position = Vector2(0, 40)
+
+[node name="PlayerCamera" parent="Level1" index="1" unique_id=907703809]
+position = Vector2(0, 40)
 
 [node name="Point Counter" type="Node2D" parent="." unique_id=1204174059]
 script = ExtResource("2_0xm2m")
@@ -46,25 +55,39 @@ shape = SubResource("RectangleShape2D_1bvp3")
 script = ExtResource("5_7mycd")
 
 [node name="UpgradeMassButtonSprite" type="Sprite2D" parent="UpgradeMassButton" unique_id=1339272358]
-position = Vector2(-474, 267.00003)
+position = Vector2(-475.00006, 270.00006)
 scale = Vector2(0.084895805, 0.0712963)
 texture = ExtResource("5_lquwl")
 
 [node name="UpgradeMassButtonShape" type="CollisionShape2D" parent="UpgradeMassButton" unique_id=728283784]
-position = Vector2(-474, 266.5)
+position = Vector2(-475, 271)
 shape = SubResource("RectangleShape2D_7mycd")
+
+[node name="MassButtonText" type="Label" parent="UpgradeMassButton" unique_id=879946089]
+offset_left = -496.0
+offset_top = 190.0
+offset_right = -456.0
+offset_bottom = 213.0
+script = ExtResource("7_efxa6")
 
 [node name="UpgradePowerButton" type="Area2D" parent="." unique_id=678469888]
 script = ExtResource("7_5vw27")
 
 [node name="UpgradePowerButtonSprite" type="Sprite2D" parent="UpgradePowerButton" unique_id=129296555]
-position = Vector2(-8.999985, 268.00003)
+position = Vector2(-8.999985, 268.00006)
 scale = Vector2(0.09114582, 0.076851875)
 texture = ExtResource("7_272bh")
 
 [node name="UpgradePowerButtonShape" type="CollisionShape2D" parent="UpgradePowerButton" unique_id=1144091718]
 position = Vector2(-8.5, 267)
 shape = SubResource("RectangleShape2D_5vw27")
+
+[node name="PowerButtonText" type="Label" parent="UpgradePowerButton" unique_id=1857981440]
+offset_left = -24.0
+offset_top = 192.0
+offset_right = 16.0
+offset_bottom = 215.0
+script = ExtResource("10_dg77c")
 
 [node name="UpgradeTimeButton" type="Area2D" parent="." unique_id=1954177043]
 script = ExtResource("9_4c57u")
@@ -77,6 +100,13 @@ texture = ExtResource("9_kek77")
 [node name="UpgradeTimeButtonShape" type="CollisionShape2D" parent="UpgradeTimeButton" unique_id=182706738]
 position = Vector2(480, 269.5)
 shape = SubResource("RectangleShape2D_kek77")
+
+[node name="TimeButtonText" type="Label" parent="UpgradeTimeButton" unique_id=1625939306]
+offset_left = 456.0
+offset_top = 184.0
+offset_right = 496.0
+offset_bottom = 207.0
+script = ExtResource("13_ycdy4")
 
 [connection signal="send_points" from="Level1/Player" to="Point Counter" method="_on_player_send_points"]
 [connection signal="send_points" from="Level1/Player" to="StartButton" method="_on_player_send_points"]

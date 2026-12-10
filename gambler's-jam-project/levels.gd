@@ -14,8 +14,10 @@ var time_upgrade_level
 func _ready() -> void:
 	mass_upgrade_level = 0;
 	power_upgrade_level = 0;
+	time_upgrade_level = 0;
 	player_mass = 2;
 	player_power = 1;
+	player_click_time = 3;
 	total_points = 0;
 	speed_per_click = 100;
 	Engine.max_fps = 60;
