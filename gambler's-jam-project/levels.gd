@@ -9,6 +9,7 @@ var mass_upgrade_level
 var power_upgrade_level
 var time_upgrade_level
 
+signal purchase;
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -25,7 +26,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	position = $"../Level1/Player".position;
 
 
 func _on_player_send_points(points: Variant) -> void:
@@ -37,15 +38,18 @@ func _on_upgrade_mass_button_mass_upgraded() -> void:
 	if mass_upgrade_level <= 4:
 		player_mass = 0.75 * player_mass;
 		mass_upgrade_level += 1;
+		purchase.emit();
 
 
 func _on_upgrade_power_button_power_upgraded() -> void:
 	if power_upgrade_level <= 5:
 		player_power = 1.05 * player_power;
 		power_upgrade_level += 1;
+		purchase.emit();
 
 
 func _on_upgrade_time_button_time_upgraded() -> void:
 	if time_upgrade_level <= 5:
 		player_click_time = 0.5 + player_click_time;
 		time_upgrade_level += 1;
+		purchase.emit();
