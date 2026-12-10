@@ -2,20 +2,81 @@
 
 [ext_resource type="PackedScene" uid="uid://dnaw47y3uywoo" path="res://level1.tscn" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://bahoeoyscrt26" path="res://levels.gd" id="2_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://dpy0u3164hbtj" path="res://Timeline 1_0000.png" id="2_1u8w0"]
+[ext_resource type="Texture2D" uid="uid://ceqs3ypjynyxc" path="res://3.png" id="2_2cqfq"]
+[ext_resource type="Texture2D" uid="uid://ll6tjv1jmxtr" path="res://Timeline 1_0001.png" id="3_0odxb"]
 [ext_resource type="Script" uid="uid://c0xksx63b2n8q" path="res://start_button.gd" id="3_1bvp3"]
-[ext_resource type="Texture2D" uid="uid://fbiugny3ssfp" path="res://Screenshot (850).png" id="3_h2yge"]
+[ext_resource type="Texture2D" uid="uid://73vysk5wwlsf" path="res://2.png" id="3_yaehf"]
+[ext_resource type="Texture2D" uid="uid://dlgdm1cdgo5rq" path="res://1.png" id="4_074og"]
+[ext_resource type="Texture2D" uid="uid://cdlhmgct4fkkr" path="res://Timeline 1_0002.png" id="4_lswn8"]
 [ext_resource type="Script" uid="uid://cr5xwkxyroohk" path="res://upgrade_mass_button.gd" id="5_7mycd"]
+[ext_resource type="Texture2D" uid="uid://c0ihibpnwjhm2" path="res://Timeline 1_0003.png" id="5_a6jrf"]
 [ext_resource type="Texture2D" uid="uid://w6q0pl3k3t7q" path="res://Screenshot (1716).png" id="5_lquwl"]
+[ext_resource type="Texture2D" uid="uid://ma11aaqjkf4l" path="res://Timeline 1_0004.png" id="6_xuqvo"]
+[ext_resource type="Texture2D" uid="uid://bnkqtcunx3fdr" path="res://launch.png" id="7_2cqfq"]
 [ext_resource type="Script" uid="uid://c4ckftdv8r2hh" path="res://upgrade_power_button.gd" id="7_5vw27"]
 [ext_resource type="Texture2D" uid="uid://da3ojwv11n4ie" path="res://Screenshot (1667).png" id="7_272bh"]
 [ext_resource type="Script" uid="uid://dgfrhg06r4rgs" path="res://mass_button_text.gd" id="7_efxa6"]
+[ext_resource type="Texture2D" uid="uid://c7k1yfvoh1fpa" path="res://Timeline 1_0005.png" id="7_qsp4k"]
+[ext_resource type="Texture2D" uid="uid://d2h4texu0ttwm" path="res://Timeline 1_0006.png" id="8_kq58d"]
 [ext_resource type="Script" uid="uid://coi8qfcrywute" path="res://upgrade_time_button.gd" id="9_4c57u"]
 [ext_resource type="Texture2D" uid="uid://12wymcbvi3n1" path="res://Screenshot (1791).png" id="9_kek77"]
+[ext_resource type="Texture2D" uid="uid://e15qstxqqubt" path="res://Timeline 1_0007.png" id="9_seu75"]
+[ext_resource type="Script" uid="uid://dcichk3jasayy" path="res://crank_sprites.gd" id="10_0odxb"]
 [ext_resource type="Script" uid="uid://dvxq485kfttfc" path="res://power_button_text.gd" id="10_dg77c"]
 [ext_resource type="Script" uid="uid://coknyurica4c8" path="res://time_button_text.gd" id="13_ycdy4"]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_2cqfq"]
+animations = [{
+"frames": [{
+"duration": 0.01,
+"texture": ExtResource("2_1u8w0")
+}, {
+"duration": 0.01,
+"texture": ExtResource("3_0odxb")
+}, {
+"duration": 0.01,
+"texture": ExtResource("4_lswn8")
+}, {
+"duration": 0.01,
+"texture": ExtResource("5_a6jrf")
+}, {
+"duration": 0.01,
+"texture": ExtResource("6_xuqvo")
+}, {
+"duration": 0.01,
+"texture": ExtResource("7_qsp4k")
+}, {
+"duration": 0.01,
+"texture": ExtResource("8_kq58d")
+}, {
+"duration": 0.01,
+"texture": ExtResource("9_seu75")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ycdy4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_2cqfq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_yaehf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_074og")
+}],
+"loop": 1,
+"name": &"countdown",
+"speed": 5.0
+}]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1bvp3"]
-size = Vector2(201, 116)
+size = Vector2(348.9795, 91.83674)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7mycd"]
 size = Vector2(168, 81)
@@ -33,44 +94,68 @@ size = Vector2(178, 87)
 [node name="Player" parent="Level1" index="0" unique_id=1027492433]
 position = Vector2(0, 40)
 
+[node name="CrankSprites" parent="Level1/Player/PlayerCrank" parent_id_path=PackedInt32Array(814652891, 1027492433, 818983427) index="0" unique_id=1560214428]
+z_index = -2
+position = Vector2(-19.499996, 0.9999996)
+scale = Vector2(0.05507957, -0.02966841)
+sprite_frames = SubResource("SpriteFrames_2cqfq")
+frame_progress = 0.774
+script = ExtResource("10_0odxb")
+
+[node name="CrankClickAreaShape" parent="Level1/Player/PlayerCrank/CrankClickArea" parent_id_path=PackedInt32Array(814652891, 1027492433, 917507334) index="0" unique_id=1293796275]
+position = Vector2(-24, 2)
+
+[node name="CountDown" parent="Level1/Player" index="3" unique_id=1312579667]
+sprite_frames = SubResource("SpriteFrames_ycdy4")
+animation = &"countdown"
+frame = 0
+frame_progress = 0.0
+
 [node name="PlayerCamera" parent="Level1" index="1" unique_id=907703809]
 position = Vector2(0, 40)
+offset = Vector2(0, 40)
+zoom = Vector2(3.01, 3.01)
 
 [node name="Point Counter" type="Node2D" parent="." unique_id=1204174059]
 script = ExtResource("2_0xm2m")
 
 [node name="StartButton" type="Area2D" parent="." unique_id=1429391079]
+scale = Vector2(0.49, 0.49)
 script = ExtResource("3_1bvp3")
 
 [node name="ButtonSprite" type="Sprite2D" parent="StartButton" unique_id=1318373310]
-position = Vector2(465.99997, -251)
+position = Vector2(449.39795, -213.43872)
 scale = Vector2(0.0984375, 0.10092592)
-texture = ExtResource("3_h2yge")
+texture = ExtResource("7_2cqfq")
 
 [node name="ButtonShape" type="CollisionShape2D" parent="StartButton" unique_id=1454682352]
-position = Vector2(465.5, -252)
+position = Vector2(447.9592, -209.18367)
 shape = SubResource("RectangleShape2D_1bvp3")
 
 [node name="UpgradeMassButton" type="Area2D" parent="." unique_id=2138312991]
+position = Vector2(0, 48)
+scale = Vector2(0.515, 0.515)
 script = ExtResource("5_7mycd")
 
 [node name="UpgradeMassButtonSprite" type="Sprite2D" parent="UpgradeMassButton" unique_id=1339272358]
-position = Vector2(-475.00006, 270.00006)
+position = Vector2(-498.61133, 274.7378)
 scale = Vector2(0.084895805, 0.0712963)
 texture = ExtResource("5_lquwl")
 
 [node name="UpgradeMassButtonShape" type="CollisionShape2D" parent="UpgradeMassButton" unique_id=728283784]
-position = Vector2(-475, 271)
+position = Vector2(-498.6117, 275.73788)
 shape = SubResource("RectangleShape2D_7mycd")
 
 [node name="MassButtonText" type="Label" parent="UpgradeMassButton" unique_id=879946089]
-offset_left = -496.0
-offset_top = 190.0
-offset_right = -456.0
-offset_bottom = 213.0
+offset_left = -519.6116
+offset_top = 194.73795
+offset_right = -479.61157
+offset_bottom = 217.73795
 script = ExtResource("7_efxa6")
 
 [node name="UpgradePowerButton" type="Area2D" parent="." unique_id=678469888]
+position = Vector2(0, 48)
+scale = Vector2(0.53, 0.53)
 script = ExtResource("7_5vw27")
 
 [node name="UpgradePowerButtonSprite" type="Sprite2D" parent="UpgradePowerButton" unique_id=129296555]
@@ -90,6 +175,8 @@ offset_bottom = 215.0
 script = ExtResource("10_dg77c")
 
 [node name="UpgradeTimeButton" type="Area2D" parent="." unique_id=1954177043]
+position = Vector2(0, 48.000004)
+scale = Vector2(0.51, 0.51)
 script = ExtResource("9_4c57u")
 
 [node name="UpgradeTimeButtonSprite" type="Sprite2D" parent="UpgradeTimeButton" unique_id=1053313009]
@@ -108,12 +195,15 @@ offset_right = 496.0
 offset_bottom = 207.0
 script = ExtResource("13_ycdy4")
 
+[connection signal="send_points" from="Level1/Player" to="Level1/Player/PlayerCrank/CrankSprites" method="_on_player_send_points"]
 [connection signal="send_points" from="Level1/Player" to="Point Counter" method="_on_player_send_points"]
 [connection signal="send_points" from="Level1/Player" to="StartButton" method="_on_player_send_points"]
 [connection signal="send_points" from="Level1/Player" to="UpgradeMassButton" method="_on_player_send_points"]
 [connection signal="send_points" from="Level1/Player" to="UpgradePowerButton" method="_on_player_send_points"]
 [connection signal="send_points" from="Level1/Player" to="UpgradeTimeButton" method="_on_player_send_points"]
+[connection signal="timeout" from="Level1/Player/PlayerCrank/CrankTimer" to="Level1/Player/PlayerCrank/CrankSprites" method="_on_crank_timer_timeout"]
 [connection signal="begin_run" from="StartButton" to="Level1/Player" method="_on_begin_run"]
+[connection signal="begin_run" from="StartButton" to="Level1/Player/PlayerCrank/CrankSprites" method="_on_start_button_begin_run"]
 [connection signal="begin_run" from="StartButton" to="Level1/Player/CountDown" method="_on_start_button_begin_run"]
 [connection signal="begin_run" from="StartButton" to="UpgradeMassButton" method="_on_start_button_begin_run"]
 [connection signal="begin_run" from="StartButton" to="UpgradePowerButton" method="_on_start_button_begin_run"]

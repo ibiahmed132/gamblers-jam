@@ -8,4 +8,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	text = ("Price: %d" % $"..".cost);
+	if $"../../Point Counter".time_upgrade_level != 6:
+		text = ("Price: %d" % $"..".cost);
+	else:
+		text = "Max";

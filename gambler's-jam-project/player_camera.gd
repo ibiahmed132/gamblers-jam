@@ -5,6 +5,8 @@ extends Camera2D
 func _ready() -> void:
 	Engine.max_fps = 60;
 
+#func _process(delta: float) -> void:
+	#position = $"../Player".position;
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
