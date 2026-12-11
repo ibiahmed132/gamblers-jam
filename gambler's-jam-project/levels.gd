@@ -22,6 +22,7 @@ func _ready() -> void:
 	total_points = 0;
 	speed_per_click = 100;
 	Engine.max_fps = 60;
+	show();
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -32,6 +33,7 @@ func _process(delta: float) -> void:
 func _on_player_send_points(points: Variant) -> void:
 	total_points += points;
 	print(total_points);
+	show();
 
 
 func _on_upgrade_mass_button_mass_upgraded() -> void:
@@ -53,3 +55,7 @@ func _on_upgrade_time_button_time_upgraded() -> void:
 		player_click_time = 0.5 + player_click_time;
 		time_upgrade_level += 1;
 		purchase.emit();
+
+
+func _on_start_button_begin_run() -> void:
+	hide();
