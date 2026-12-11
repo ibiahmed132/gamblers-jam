@@ -7,13 +7,14 @@ signal time_upgraded
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	await get_tree().create_timer(0.05).timeout;
 	position = $"../Level1/Player".position;
 	show();
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	cost = ($"../Point Counter".time_upgrade_level + 1) * 50;
+	cost = ($"../Point Counter".time_upgrade_level + 1) * 75;
 	if visible and clickable:
 		if Input.is_action_just_pressed("left_click"):
 			if $"../Point Counter".total_points >= cost:

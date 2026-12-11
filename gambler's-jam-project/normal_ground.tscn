@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dvcf1o3dwy15e"]
 
 [ext_resource type="Texture2D" uid="uid://dxihy8drlaasl" path="res://icon.svg" id="1_wm2h0"]
+[ext_resource type="Texture2D" uid="uid://cxchjnulwrgkm" path="res://grassy.png" id="2_8rhu2"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_wm2h0"]
 friction = 0.5
@@ -8,7 +9,6 @@ rough = true
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nsmjb"]
 texture = ExtResource("1_wm2h0")
-texture_region_size = Vector2i(160, 160)
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 1:0/0 = 0
@@ -138,11 +138,112 @@ texture_region_size = Vector2i(160, 160)
 7:7/0 = 0
 7:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ba6pq"]
+texture = ExtResource("2_8rhu2")
+texture_region_size = Vector2i(160, 160)
+24:1/0 = 0
+24:0/0 = 0
+23:0/0 = 0
+22:0/0 = 0
+21:0/0 = 0
+22:1/0 = 0
+23:1/0 = 0
+21:1/0 = 0
+20:1/0 = 0
+19:1/0 = 0
+20:0/0 = 0
+19:0/0 = 0
+18:0/0 = 0
+17:0/0 = 0
+16:0/0 = 0
+15:0/0 = 0
+16:1/0 = 0
+17:1/0 = 0
+18:1/0 = 0
+15:1/0 = 0
+14:1/0 = 0
+13:1/0 = 0
+12:1/0 = 0
+11:1/0 = 0
+10:1/0 = 0
+9:1/0 = 0
+8:1/0 = 0
+7:1/0 = 0
+6:1/0 = 0
+5:1/0 = 0
+4:1/0 = 0
+3:1/0 = 0
+14:0/0 = 0
+13:0/0 = 0
+12:0/0 = 0
+11:0/0 = 0
+10:0/0 = 0
+9:0/0 = 0
+8:0/0 = 0
+7:0/0 = 0
+6:0/0 = 0
+5:0/0 = 0
+4:0/0 = 0
+3:0/0 = 0
+2:1/0 = 0
+1:0/0 = 0
+1:1/0 = 0
+2:0/0 = 0
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-80, 80, 80, 80, 80, -80, -80, -80)
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-80, 80, 80, 80, 80, -80, -80, -80)
+3:2/0 = 0
+3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-80, 80, 80, 80, 80, -80, -80, -80)
+4:2/0 = 0
+4:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-80, 80, 80, 80, 80, -80, -80, -80)
+5:2/0 = 0
+5:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-80, 80, 80, 80, 80, -80, -80, -80)
+6:2/0 = 0
+6:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-80, 80, 80, 80, 80, -80, -80, -80)
+7:2/0 = 0
+7:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-80, 80, 80, 80, 80, -80, -80, -80)
+8:2/0 = 0
+8:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-80, 80, 80, 80, 80, -80, -80, -80)
+9:2/0 = 0
+9:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-80, 80, 80, 80, 80, -80, -80, -80)
+10:2/0 = 0
+10:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-80, 80, 80, 80, 80, -80, -80, -80)
+11:2/0 = 0
+11:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-80, 80, 80, 80, 80, -80, -80, -80)
+12:2/0 = 0
+12:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-80, 80, 80, 80, 80, -80, -80, -80)
+13:2/0 = 0
+13:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-80, 80, 80, 80, 80, -80, -80, -80)
+14:2/0 = 0
+14:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-80, 80, 80, 80, 80, -80, -80, -80)
+15:2/0 = 0
+15:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-80, 80, 80, 80, 80, -80, -80, -80)
+16:2/0 = 0
+16:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-80, 80, 80, 80, 80, -80, -80, -80)
+17:2/0 = 0
+17:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-80, 80, 80, 80, 80, -80, -80, -80)
+18:2/0 = 0
+18:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-80, 80, 80, 80, 80, -80, -80, -80)
+19:2/0 = 0
+19:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-80, 80, 80, 80, 80, -80, -80, -80)
+20:2/0 = 0
+20:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-80, 80, 80, 80, 80, -80, -80, -80)
+21:2/0 = 0
+21:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-80, 80, 80, 80, 80, -80, -80, -80)
+22:2/0 = 0
+22:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-80, 80, 80, 80, 80, -80, -80, -80)
+23:2/0 = 0
+23:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-80, 80, 80, 80, 80, -80, -80, -80)
+24:2/0 = 0
+24:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-80, 80, 80, 80, 80, -80, -80, -80)
+
 [sub_resource type="TileSet" id="TileSet_onrkg"]
 tile_size = Vector2i(160, 160)
 physics_layer_0/collision_layer = 1
 physics_layer_0/physics_material = SubResource("PhysicsMaterial_wm2h0")
 sources/0 = SubResource("TileSetAtlasSource_nsmjb")
+sources/1 = SubResource("TileSetAtlasSource_ba6pq")
 
 [node name="Normal Ground" type="TileMapLayer" unique_id=595884147]
 tile_set = SubResource("TileSet_onrkg")

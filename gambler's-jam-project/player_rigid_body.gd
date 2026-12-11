@@ -17,12 +17,12 @@ signal send_points(points)
 func _ready() -> void:
 	mass = $"../../Point Counter".player_mass;
 	Engine.max_fps = 60;
-	position = Vector2(0, 50);
+	position = Vector2(0, 20);
 	points_this_run = 0;
 	
 	
 func _on_begin_run() -> void:
-	position = Vector2(0, 50);
+	position = Vector2(0, 20);
 	points_this_run = 0;
 	motion = false;
 	clicks = 0;
