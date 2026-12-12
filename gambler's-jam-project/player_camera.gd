@@ -10,22 +10,23 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	var maxdiff = 20;
-	var smoothing = 20;
-	var diffx = $"../Player".position.x - position.x;
-	if diffx >= maxdiff:
-		diffx = maxdiff;
-	elif diffx <= -maxdiff:
-		diffx = -maxdiff;
-	if round($"../Player".linear_velocity.x) != 0:
-		position.x = $"../Player".position.x - diffx;
-	else:
-		position.x = $"../Player".position.x - diffx/smoothing;
-	
-	var diffy = $"../Player".position.y - position.y;
-	if diffy >= maxdiff:
-		diffy = maxdiff;
-	if round($"../Player".linear_velocity.y) != 0:
-		position.y = $"../Player".position.y - diffy;
-	else:
-		position.y = $"../Player".position.y - diffy/smoothing;
+	pass
+	#var maxdiff = 20;
+	#var smoothing = 20;
+	#var diffx = $"../Player".position.x - position.x;
+	#if diffx >= maxdiff:
+		#diffx = maxdiff;
+	#elif diffx <= -maxdiff:
+		#diffx = -maxdiff;
+	#if round($"../Player".linear_velocity.x) != 0:
+		#position.x = $"../Player".position.x - diffx;
+	#else:
+		#position.x = $"../Player".position.x - diffx/smoothing;
+	#
+	#var diffy = $"../Player".position.y - position.y;
+	#if diffy >= maxdiff:
+		#diffy = maxdiff;
+	#if round($"../Player".linear_velocity.y) != 0:
+		#position.y = $"../Player".position.y - diffy;
+	#else:
+		#position.y = $"../Player".position.y - diffy/smoothing;
