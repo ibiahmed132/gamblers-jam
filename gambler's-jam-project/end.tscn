@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cotm2roly7rqu"]
+
+[ext_resource type="Texture2D" uid="uid://8kipo20eer4n" path="res://winnernut.png" id="1_n735c"]
+
+[node name="End" type="Node2D" unique_id=307481462]
+
+[node name="EndScreen" type="Sprite2D" parent="." unique_id=1378719183]
+position = Vector2(959.99994, 539.5)
+scale = Vector2(0.24707243, 0.1900317)
+texture = ExtResource("1_n735c")

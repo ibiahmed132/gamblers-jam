@@ -19,7 +19,7 @@ func _ready() -> void:
 	player_mass = 2;
 	player_power = 1;
 	player_click_time = 3;
-	total_points = 0;
+	total_points = 100000;
 	speed_per_click = 100;
 	Engine.max_fps = 60;
 	show();

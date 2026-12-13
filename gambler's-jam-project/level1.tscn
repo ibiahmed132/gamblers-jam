@@ -1,7 +1,6 @@
 [gd_scene format=4 uid="uid://dnaw47y3uywoo"]
 
 [ext_resource type="PackedScene" uid="uid://dtglq0i6bmeme" path="res://player.tscn" id="1_ootpb"]
-[ext_resource type="Script" uid="uid://di3iwp6k3nvkw" path="res://player_camera.gd" id="2_v38iq"]
 [ext_resource type="PackedScene" uid="uid://dvcf1o3dwy15e" path="res://normal_ground.tscn" id="3_v8kj3"]
 [ext_resource type="PackedScene" uid="uid://cshe5cfqqnlfa" path="res://slippery_ground.tscn" id="4_v38iq"]
 [ext_resource type="PackedScene" uid="uid://buk62dl5xbkl1" path="res://rough_ground.tscn" id="5_v8kj3"]
@@ -9,9 +8,6 @@
 [node name="Level" type="Node2D" unique_id=814652891]
 
 [node name="Player" parent="." unique_id=1027492433 instance=ExtResource("1_ootpb")]
-
-[node name="PlayerCamera" type="Camera2D" parent="." unique_id=907703809]
-script = ExtResource("2_v38iq")
 
 [node name="Normal Ground" parent="." unique_id=595884147 instance=ExtResource("3_v8kj3")]
 scale = Vector2(0.25, 0.25)
