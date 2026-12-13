@@ -42,6 +42,7 @@ func _physics_process(delta: float) -> void:
 	if its_clicking_time:
 		if is_mouse_here and Input.is_action_just_pressed("left_click"):
 			clicks += 1;
+			$CrankSound.play();
 	
 	if !its_clicking_time and begin:
 		if clicks != 0:
