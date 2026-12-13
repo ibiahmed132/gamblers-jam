@@ -22,6 +22,8 @@ func _ready() -> void:
 	
 	
 func _on_begin_run() -> void:
+	mass = $"../../Point Counter".player_mass;
+	power = $"../../Point Counter".player_power;
 	position = Vector2(0, 20);
 	points_this_run = 0;
 	motion = false;
@@ -43,8 +45,6 @@ func _physics_process(delta: float) -> void:
 	
 	if !its_clicking_time and begin:
 		if clicks != 0:
-			mass = $"../../Point Counter".player_mass;
-			power = $"../../Point Counter".player_power;
 			apply_central_impulse(Vector2(power * clicks * base_speed, 0));
 		else:
 			send_points.emit(0);
