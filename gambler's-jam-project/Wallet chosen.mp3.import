@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://55geds41mfhm"
+path="res://.godot/imported/Wallet chosen.mp3-10de15ec0a31f4d43f5c85f38b1a4dc7.mp3str"
+
+[deps]
+
+source_file="res://Wallet chosen.mp3"
+dest_files=["res://.godot/imported/Wallet chosen.mp3-10de15ec0a31f4d43f5c85f38b1a4dc7.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
